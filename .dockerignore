@@ -1,0 +1,16 @@
+node_modules
+npm-debug.log
+.env
+logs
+server.log
+.DS_Store
+.git
+.gitignore
+Dockerfile
+docker-compose.yml
+.dockerignore
+.env.example
+README.md
+internal_reference.md
+HOSTING_GUIDE.md
+ui

@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  tdwr:
+    build: .
+    container_name: tdwrepricer-web
+    ports:
+      - "3001:3001"
+    env_file:
+      - .env
+    restart: always
+    volumes:
+      - ./logs:/usr/src/app/logs
+
+  tdwr-worker:
+    build: .
+    container_name: tdwrepricer-worker
+    command: npm run worker
+    env_file:
+      - .env
+    restart: "no" # This is a one-shot task, but in compose we might use a scheduler
+    volumes:
+      - ./logs:/usr/src/app/logs
